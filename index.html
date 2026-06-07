@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PERPETUA — Energie, die bleibt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --onyx: #15171A;
+    --onyx-2: #1C1F23;
+    --onyx-3: #25282D;
+    --papier: #F4F3F1;
+    --papier-2: #ECEAE6;
+    --dunkelrot: #7E1420;
+    --glutrot: #B01C2E;
+    --graphit: #6A6C70;
+    --nebelgrau: #E2E1DF;
+    --line: rgba(226, 225, 223, 0.12);
+    --line-light: rgba(21, 23, 26, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    color: var(--onyx);
+    background: var(--papier);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+  .display { font-family: 'Jost', 'Poppins', sans-serif; letter-spacing: -0.01em; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .kicker {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--graphit);
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(244, 243, 241, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-light);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo-lockup { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--onyx);
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .logo-mark svg { width: 16px; height: 18px; }
+  .logo-word {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0.28em;
+    color: var(--onyx);
+  }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-link {
+    font-size: 13px; font-weight: 400; color: var(--onyx);
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--dunkelrot); }
+  .nav-cta {
+    padding: 9px 18px;
+    background: var(--onyx); color: var(--papier);
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--dunkelrot); }
+  @media (max-width: 768px) {
+    .nav-inner { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .nav-cta { display: inline-block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background: var(--onyx);
+    color: var(--papier);
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 40px 80px;
+  }
+  /* ---------- DYNAMIC BACKGROUND ---------- */
+  .dynbg {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --speed: 1;
+    --intensity: 1;
+  }
+  .dynbg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: calc(0.85 * var(--intensity));
+    will-change: transform, opacity;
+  }
+
+  /* — GLUT — slow embers, pulsing in place */
+  .dynbg.glut .dynbg-orb {
+    animation: glut-pulse calc(9s / var(--speed)) ease-in-out infinite;
+  }
+  .dynbg.glut .orb-1 {
+    width: 1100px; height: 1100px;
+    top: -200px; right: -300px;
+    background: radial-gradient(circle, rgba(176,28,46,0.55) 0%, rgba(126,20,32,0.35) 24%, rgba(21,23,26,0) 62%);
+    animation-delay: 0s;
+  }
+  .dynbg.glut .orb-2 {
+    width: 800px; height: 800px;
+    bottom: -300px; left: -250px;
+    background: radial-gradient(circle, rgba(126,20,32,0.45) 0%, rgba(21,23,26,0) 65%);
+    filter: blur(60px);
+    animation-delay: -4.5s;
+  }
+  .dynbg.glut .orb-3 {
+    width: 500px; height: 500px;
+    top: 40%; left: 35%;
+    background: radial-gradient(circle, rgba(176,28,46,0.25) 0%, rgba(21,23,26,0) 70%);
+    filter: blur(70px);
+    animation-delay: -2s;
+  }
+  @keyframes glut-pulse {
+    0%, 100% { opacity: calc(0.7 * var(--intensity)); transform: scale(1); }
+    50%      { opacity: calc(1.0 * var(--intensity)); transform: scale(1.08); }
+  }
+
+  /* — AURORA — drifting nebula, slow horizontal sweep */
+  .dynbg.aurora .dynbg-orb {
+    filter: blur(80px);
+    opacity: calc(0.7 * var(--intensity));
+  }
+  .dynbg.aurora .orb-1 {
+    width: 140%; height: 600px;
+    top: -10%; left: -20%;
+    background: radial-gradient(ellipse at center, rgba(176,28,46,0.5) 0%, rgba(126,20,32,0.2) 35%, rgba(21,23,26,0) 70%);
+    animation: aurora-drift-1 calc(22s / var(--speed)) ease-in-out infinite alternate;
+  }
+  .dynbg.aurora .orb-2 {
+    width: 120%; height: 500px;
+    bottom: -5%; left: -15%;
+    background: radial-gradient(ellipse at center, rgba(126,20,32,0.45) 0%, rgba(21,23,26,0) 70%);
+    animation: aurora-drift-2 calc(28s / var(--speed)) ease-in-out infinite alternate;
+  }
+  .dynbg.aurora .orb-3 {
+    width: 90%; height: 400px;
+    top: 30%; right: -15%;
+    background: radial-gradient(ellipse at center, rgba(176,28,46,0.3) 0%, rgba(21,23,26,0) 70%);
+    animation: aurora-drift-3 calc(34s / var(--speed)) ease-in-out infinite alternate;
+  }
+  @keyframes aurora-drift-1 {
+    0%   { transform: translate3d(-8%, -6%, 0) rotate(-2deg); }
+    100% { transform: translate3d(10%, 8%, 0) rotate(3deg); }
+  }
+  @keyframes aurora-drift-2 {
+    0%   { transform: translate3d(8%, 4%, 0) rotate(2deg); }
+    100% { transform: translate3d(-12%, -8%, 0) rotate(-4deg); }
+  }
+  @keyframes aurora-drift-3 {
+    0%   { transform: translate3d(4%, -10%, 0); }
+    100% { transform: translate3d(-10%, 12%, 0); }
+  }
+
+  /* — ORBIT — small glow nodes circling */
+  .dynbg.orbit .dynbg-orb {
+    filter: blur(50px);
+    opacity: calc(0.85 * var(--intensity));
+  }
+  .dynbg.orbit .orb-1 {
+    width: 380px; height: 380px;
+    top: 50%; left: 50%;
+    margin: -190px 0 0 -190px;
+    background: radial-gradient(circle, rgba(176,28,46,0.55) 0%, rgba(21,23,26,0) 65%);
+    animation: orbit-path-1 calc(18s / var(--speed)) linear infinite;
+  }
+  .dynbg.orbit .orb-2 {
+    width: 260px; height: 260px;
+    top: 50%; left: 50%;
+    margin: -130px 0 0 -130px;
+    background: radial-gradient(circle, rgba(126,20,32,0.55) 0%, rgba(21,23,26,0) 70%);
+    animation: orbit-path-2 calc(24s / var(--speed)) linear infinite reverse;
+  }
+  .dynbg.orbit .orb-3 {
+    width: 200px; height: 200px;
+    top: 50%; left: 50%;
+    margin: -100px 0 0 -100px;
+    background: radial-gradient(circle, rgba(176,28,46,0.45) 0%, rgba(21,23,26,0) 65%);
+    animation: orbit-path-3 calc(30s / var(--speed)) linear infinite;
+  }
+  .dynbg.orbit .orb-4 {
+    width: 160px; height: 160px;
+    top: 50%; left: 50%;
+    margin: -80px 0 0 -80px;
+    background: radial-gradient(circle, rgba(176,28,46,0.6) 0%, rgba(21,23,26,0) 70%);
+    animation: orbit-path-4 calc(14s / var(--speed)) linear infinite reverse;
+  }
+  @keyframes orbit-path-1 {
+    from { transform: rotate(0deg) translateX(420px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(420px) rotate(-360deg); }
+  }
+  @keyframes orbit-path-2 {
+    from { transform: rotate(0deg) translateX(280px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(280px) rotate(-360deg); }
+  }
+  @keyframes orbit-path-3 {
+    from { transform: rotate(0deg) translate(540px, 80px) rotate(0deg); }
+    to   { transform: rotate(360deg) translate(540px, 80px) rotate(-360deg); }
+  }
+  @keyframes orbit-path-4 {
+    from { transform: rotate(0deg) translate(-380px, -120px) rotate(0deg); }
+    to   { transform: rotate(360deg) translate(-380px, -120px) rotate(-360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dynbg-orb { animation: none !important; }
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(244,243,241,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,243,241,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto;
+    width: 100%;
+  }
+  .hero-kicker {
+    display: flex; align-items: center; gap: 14px;
+    color: rgba(244,243,241,0.55);
+    margin-bottom: 36px;
+  }
+  .hero-kicker-bar { width: 36px; height: 1px; background: var(--glutrot); }
+  .hero-kicker-text {
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(48px, 8.5vw, 130px);
+    font-weight: 300;
+    line-height: 0.95;
+    margin: 0 0 32px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--glutrot);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.8vw, 22px);
+    font-weight: 300;
+    color: rgba(244,243,241,0.78);
+    max-width: 620px;
+    line-height: 1.45;
+    margin: 0 0 56px;
+  }
+  .hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--dunkelrot); color: var(--papier);
+    padding: 17px 32px;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--dunkelrot);
+    transition: all 0.25s ease;
+    position: relative;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .btn-primary:hover {
+    background: var(--glutrot); border-color: var(--glutrot);
+    box-shadow: 0 0 40px rgba(176,28,46,0.45);
+  }
+  .btn-primary .arrow { display: inline-block; transition: transform 0.25s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+  .btn-ghost {
+    color: var(--papier); padding: 17px 0;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(244,243,241,0.3);
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--glutrot); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 96px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(244,243,241,0.12);
+    max-width: 880px;
+  }
+  .stat-item { padding-right: 24px; }
+  .stat-num {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    color: var(--papier);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .stat-num em { font-style: normal; color: var(--glutrot); }
+  .stat-label {
+    font-size: 12px; letter-spacing: 0.08em;
+    color: rgba(244,243,241,0.55);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 120px 20px 60px; }
+    .hero-stats { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { position: relative; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 768px) { .container { padding: 0 20px; } }
+  .section-pad { padding: 120px 0; }
+  @media (max-width: 768px) { .section-pad { padding: 80px 0; } }
+
+  .section-header { display: flex; gap: 80px; margin-bottom: 72px; }
+  .section-header .kicker { flex-shrink: 0; width: 180px; padding-top: 12px; }
+  .section-header h2 {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin: 0;
+    letter-spacing: -0.015em;
+    max-width: 780px;
+  }
+  @media (max-width: 900px) {
+    .section-header { flex-direction: column; gap: 24px; margin-bottom: 48px; }
+    .section-header .kicker { width: auto; padding-top: 0; }
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about { background: var(--papier); }
+  .about-grid {
+    display: grid; grid-template-columns: 180px 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-quote {
+    font-family: 'Jost', sans-serif;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--onyx);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .about-quote em { font-style: normal; color: var(--dunkelrot); }
+  .about-body {
+    font-size: 15px; color: var(--graphit); line-height: 1.7;
+  }
+  .about-body p { margin: 0 0 18px; }
+  .about-body strong { color: var(--onyx); font-weight: 500; }
+  .about-stat-row {
+    margin-top: 64px;
+    padding: 36px 0;
+    border-top: 1px solid var(--line-light);
+    border-bottom: 1px solid var(--line-light);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .about-stat-num {
+    font-family: 'Jost', sans-serif;
+    font-size: 40px; font-weight: 300;
+    color: var(--dunkelrot); margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .about-stat-label {
+    font-size: 13px; color: var(--graphit); line-height: 1.4;
+  }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    .about-stat-row { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* ---------- PERSONAS ---------- */
+  .personas-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .persona-card {
+    background: var(--papier);
+    border: 1px solid var(--line-light);
+    padding: 40px 32px 36px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    display: flex; flex-direction: column;
+    min-height: 480px;
+  }
+  .persona-card:hover {
+    border-color: var(--dunkelrot);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px -30px rgba(126,20,32,0.35);
+  }
+  .persona-card.selected {
+    border-color: var(--dunkelrot);
+    background: var(--onyx);
+    color: var(--papier);
+  }
+  .persona-card.selected .persona-meta,
+  .persona-card.selected .persona-desc { color: rgba(244,243,241,0.7); }
+  .persona-card.selected .persona-divider { border-color: rgba(244,243,241,0.15); }
+  .persona-id {
+    font-family: 'Jost', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--dunkelrot);
+    margin-bottom: 28px;
+  }
+  .persona-card.selected .persona-id { color: var(--glutrot); }
+  .persona-illu {
+    width: 100%; height: 120px;
+    margin-bottom: 32px;
+    display: flex; align-items: end; justify-content: center;
+    position: relative;
+  }
+  .persona-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 26px; font-weight: 400;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .persona-meta {
+    font-size: 13px; color: var(--graphit);
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+  .persona-divider {
+    border: none; border-top: 1px solid var(--line-light);
+    margin: 0 0 24px;
+  }
+  .persona-desc {
+    font-size: 14px; color: var(--graphit); line-height: 1.55;
+    flex-grow: 1;
+  }
+  .persona-select {
+    margin-top: 24px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--dunkelrot);
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500;
+  }
+  .persona-card.selected .persona-select { color: var(--glutrot); }
+  .persona-select-mark {
+    width: 16px; height: 16px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: inline-grid; place-items: center;
+  }
+  .persona-card.selected .persona-select-mark { background: var(--glutrot); border-color: var(--glutrot); }
+  .persona-card.selected .persona-select-mark::after {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--onyx);
+  }
+  @media (max-width: 900px) {
+    .personas-grid { grid-template-columns: 1fr; }
+    .persona-card { min-height: auto; }
+  }
+
+  /* ---------- CONFIGURATOR ---------- */
+  .configurator {
+    background: var(--onyx);
+    color: var(--papier);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .configurator .section-header h2,
+  .configurator .section-header .kicker { color: var(--papier); }
+  .configurator .section-header .kicker { color: rgba(244,243,241,0.55); }
+
+  .config-layout {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 1024px) {
+    .config-layout { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .config-panel {
+    background: var(--onyx-2);
+    border: 1px solid rgba(244,243,241,0.08);
+    padding: 48px 44px;
+  }
+  @media (max-width: 768px) { .config-panel { padding: 32px 24px; } }
+
+  .config-step { margin-bottom: 48px; }
+  .config-step:last-child { margin-bottom: 0; }
+  .step-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .step-num {
+    font-family: 'Jost', sans-serif;
+    font-size: 12px; letter-spacing: 0.2em;
+    color: var(--dunkelrot);
+    font-weight: 500;
+  }
+  .step-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--papier);
+    letter-spacing: -0.005em;
+  }
+  .step-hint {
+    font-size: 13px; color: rgba(244,243,241,0.45);
+    margin-top: 6px;
+    margin-left: 64px;
+  }
+
+  /* Option chips */
+  .option-row { display: grid; gap: 12px; }
+  .option-row.row-3 { grid-template-columns: repeat(3, 1fr); }
+  .option-row.row-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px) {
+    .option-row.row-3, .option-row.row-2 { grid-template-columns: 1fr; }
+  }
+  .opt {
+    background: transparent;
+    border: 1px solid rgba(244,243,241,0.16);
+    padding: 20px 22px;
+    text-align: left;
+    color: var(--papier);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    position: relative;
+  }
+  .opt:hover { border-color: rgba(244,243,241,0.4); background: rgba(244,243,241,0.02); }
+  .opt.active {
+    border-color: var(--dunkelrot);
+    background: rgba(126,20,32,0.12);
+    box-shadow: inset 0 0 0 1px var(--dunkelrot);
+  }
+  .opt-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 17px; font-weight: 500;
+    letter-spacing: -0.005em;
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .opt-id {
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--glutrot);
+    font-weight: 500;
+  }
+  .opt-sub {
+    font-size: 12px;
+    color: rgba(244,243,241,0.55);
+  }
+  .opt.active .opt-sub { color: rgba(244,243,241,0.75); }
+
+  /* Autarkie slider */
+  .autarkie-toggle {
+    background: rgba(244,243,241,0.04);
+    border: 1px solid rgba(244,243,241,0.12);
+    padding: 6px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    position: relative;
+  }
+  .auto-pill {
+    padding: 18px 16px;
+    text-align: center;
+    color: rgba(244,243,241,0.65);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .auto-pill.on {
+    color: var(--papier);
+    background: var(--dunkelrot);
+  }
+  .auto-pill-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 18px; font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .auto-pill-desc { font-size: 11.5px; letter-spacing: 0.02em; }
+  .auto-delta {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(244,243,241,0.6);
+    display: flex; justify-content: space-between;
+    padding: 0 8px;
+  }
+  .auto-delta strong { color: var(--glutrot); font-weight: 500; }
+
+  /* Summary card */
+  .summary {
+    background: var(--onyx-2);
+    border: 1px solid rgba(244,243,241,0.08);
+    padding: 40px 36px;
+    position: sticky;
+    top: 100px;
+  }
+  @media (max-width: 1024px) { .summary { position: static; } }
+  .summary-kicker {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(244,243,241,0.5);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .summary-kicker::before {
+    content: ''; width: 24px; height: 1px; background: var(--glutrot);
+  }
+  .summary-rows {
+    border-top: 1px solid rgba(244,243,241,0.08);
+    padding-top: 22px;
+    margin-bottom: 28px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed rgba(244,243,241,0.08);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .lbl {
+    color: rgba(244,243,241,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 10.5px;
+  }
+  .summary-row .val { color: var(--papier); font-weight: 500; letter-spacing: 0.01em; }
+  .summary-row .val.empty { color: rgba(244,243,241,0.3); font-weight: 400; }
+
+  .price-block {
+    margin: 0 -36px;
+    padding: 32px 36px;
+    background: rgba(0,0,0,0.25);
+    border-top: 1px solid rgba(244,243,241,0.08);
+    border-bottom: 1px solid rgba(244,243,241,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .price-block::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(176,28,46,0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .price-label {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(244,243,241,0.5);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .price-amount {
+    font-family: 'Jost', sans-serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--papier);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    position: relative;
+  }
+  .price-amount .currency {
+    font-size: 26px;
+    color: var(--glutrot);
+    margin-left: 4px;
+    vertical-align: top;
+    position: relative;
+    top: 8px;
+  }
+  .price-amount.pending { color: rgba(244,243,241,0.3); }
+  .price-meta {
+    margin-top: 18px;
+    font-size: 12px;
+    color: rgba(244,243,241,0.55);
+    line-height: 1.5;
+    position: relative;
+  }
+  .summary-cta {
+    width: 100%;
+    margin-top: 28px;
+    padding: 18px;
+    background: var(--dunkelrot);
+    color: var(--papier);
+    border: 1px solid var(--dunkelrot);
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+  .summary-cta:not(:disabled):hover {
+    background: var(--glutrot); border-color: var(--glutrot);
+    box-shadow: 0 0 30px rgba(176,28,46,0.4);
+  }
+  .summary-cta:disabled {
+    background: transparent;
+    border-color: rgba(244,243,241,0.15);
+    color: rgba(244,243,241,0.3);
+    cursor: not-allowed;
+  }
+  .summary-disclaimer {
+    margin-top: 16px;
+    font-size: 11px; color: rgba(244,243,241,0.4); line-height: 1.5;
+  }
+
+  /* Live diff badge */
+  .price-diff {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(176,28,46,0.15);
+    color: var(--glutrot);
+    border: 1px solid rgba(176,28,46,0.35);
+    letter-spacing: 0.05em;
+    margin-top: 14px;
+  }
+
+  /* ---------- CONTACT MODAL ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(21,23,26,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: grid; place-items: center;
+    padding: 20px;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--papier);
+    max-width: 560px; width: 100%;
+    padding: 48px;
+    position: relative;
+    max-height: 92vh; overflow-y: auto;
+    border-top: 3px solid var(--dunkelrot);
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @media (max-width: 600px) { .modal { padding: 32px 24px; } }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    color: var(--graphit);
+    font-size: 18px;
+  }
+  .modal-close:hover { color: var(--dunkelrot); }
+  .modal h3 {
+    font-family: 'Jost', sans-serif;
+    font-size: 30px; font-weight: 400;
+    margin: 0 0 8px;
+    letter-spacing: -0.015em;
+  }
+  .modal-sub { color: var(--graphit); font-size: 14px; margin-bottom: 32px; }
+  .modal-config {
+    background: var(--papier-2);
+    border-left: 2px solid var(--dunkelrot);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .modal-config-row { display: flex; justify-content: space-between; padding: 4px 0; }
+  .modal-config-row .lbl { color: var(--graphit); }
+  .modal-config-row .val { color: var(--onyx); font-weight: 500; }
+  .modal-config-row.total { padding-top: 10px; margin-top: 6px; border-top: 1px solid var(--line-light); }
+  .modal-config-row.total .val { color: var(--dunkelrot); font-family: 'Jost', sans-serif; font-size: 18px; font-weight: 500; }
+
+  .form-field { margin-bottom: 18px; }
+  .form-field label {
+    display: block;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--graphit); font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .form-field input, .form-field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--line-light);
+    background: var(--papier);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--onyx);
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field textarea:focus {
+    outline: none;
+    border-color: var(--dunkelrot);
+  }
+  .form-field textarea { resize: vertical; min-height: 90px; }
+  .modal-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--onyx); color: var(--papier);
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--onyx);
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+  .modal-submit:hover { background: var(--dunkelrot); border-color: var(--dunkelrot); }
+  .modal-success {
+    text-align: center; padding: 16px 0 8px;
+  }
+  .modal-success-mark {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--dunkelrot);
+    margin: 0 auto 24px;
+    display: grid; place-items: center;
+    color: var(--papier);
+  }
+
+  /* ---------- TECH ---------- */
+  .tech { background: var(--papier-2); }
+  .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+  .tech-card {
+    padding: 56px 40px;
+    border-right: 1px solid var(--line-light);
+    background: var(--papier);
+    transition: background 0.3s;
+  }
+  .tech-card:last-child { border-right: none; }
+  .tech-card:hover { background: var(--papier-2); }
+  .tech-icon {
+    width: 64px; height: 64px;
+    margin-bottom: 32px;
+    color: var(--dunkelrot);
+  }
+  .tech-card h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 22px; font-weight: 400;
+    margin: 0 0 12px;
+    letter-spacing: -0.005em;
+  }
+  .tech-card p {
+    font-size: 14px; color: var(--graphit); line-height: 1.6;
+    margin: 0;
+  }
+  .tech-card .num {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px; letter-spacing: 0.3em;
+    color: var(--graphit);
+    margin-bottom: 28px;
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .tech-grid { grid-template-columns: 1fr; }
+    .tech-card { border-right: none; border-bottom: 1px solid var(--line-light); }
+    .tech-card:last-child { border-bottom: none; }
+  }
+
+  /* ---------- ASSURANCE ---------- */
+  .assurance {
+    background: var(--onyx);
+    color: var(--papier);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .assurance-inner { position: relative; z-index: 2; }
+  .assurance .section-header h2 { color: var(--papier); }
+  .assurance .section-header .kicker { color: rgba(244,243,241,0.55); }
+  .assurance-list {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .assurance-item {
+    border-left: 1px solid rgba(244,243,241,0.15);
+    padding: 8px 24px 8px 28px;
+  }
+  .assurance-item .a-kicker {
+    font-size: 11px; letter-spacing: 0.25em;
+    color: var(--glutrot);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .assurance-item h4 {
+    font-family: 'Jost', sans-serif;
+    font-size: 20px; font-weight: 400;
+    margin: 0 0 10px;
+    color: var(--papier);
+    letter-spacing: -0.005em;
+  }
+  .assurance-item p {
+    font-size: 14px; color: rgba(244,243,241,0.65);
+    margin: 0; line-height: 1.55;
+  }
+  @media (max-width: 700px) { .assurance-list { grid-template-columns: 1fr; } }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--onyx);
+    color: rgba(244,243,241,0.6);
+    border-top: 1px solid rgba(244,243,241,0.08);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand .logo-mark { border-color: var(--papier); }
+  .footer-brand .logo-mark svg { color: var(--glutrot); }
+  .footer-brand .logo-word { color: var(--papier); }
+  .footer-tag {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(244,243,241,0.5);
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .footer-col h5 {
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(244,243,241,0.4);
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; }
+  .footer-col li { margin-bottom: 10px; font-size: 13px; }
+  .footer-col li a { color: rgba(244,243,241,0.7); transition: color 0.2s; }
+  .footer-col li a:hover { color: var(--glutrot); }
+  .footer-base {
+    border-top: 1px solid rgba(244,243,241,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 0.08em; color: rgba(244,243,241,0.35);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-disclaimer {
+    margin-top: 48px;
+    padding: 28px 32px;
+    border: 1px solid rgba(244,243,241,0.1);
+    border-left: 2px solid var(--dunkelrot);
+    background: rgba(0,0,0,0.18);
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .footer-disclaimer .d-kicker {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--glutrot);
+    font-weight: 500;
+    padding-top: 2px;
+  }
+  .footer-disclaimer p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: rgba(244,243,241,0.65);
+    line-height: 1.65;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+  .footer-disclaimer p:last-child { margin-bottom: 0; }
+  .footer-disclaimer strong { color: var(--papier); font-weight: 500; }
+  .footer-disclaimer .ai-mark {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 14px;
+    padding: 6px 12px;
+    background: rgba(244,243,241,0.05);
+    border: 1px solid rgba(244,243,241,0.12);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: rgba(244,243,241,0.6);
+    letter-spacing: 0.05em;
+  }
+  .footer-disclaimer .ai-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--glutrot);
+    box-shadow: 0 0 8px var(--glutrot);
+    animation: ai-blink 2.4s ease-in-out infinite;
+  }
+  @keyframes ai-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @media (max-width: 700px) {
+    .footer-disclaimer { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; }
+  }
+  @media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useMemo, useRef, createContext, useContext } = React;
+
+// ---------- TWEAKS ----------
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "atmosphere": "orbit",
+  "intensity": 100,
+  "tempo": "lebendig"
+}/*EDITMODE-END*/;
+
+const BgCtx = createContext({ atmosphere: 'glut', intensity: 75, tempo: 'ruhig' });
+
+const TEMPO_SPEED = { still: 0.45, ruhig: 1, lebendig: 2.2 };
+
+const DynamicBackground = () => {
+  const { atmosphere, intensity, tempo } = useContext(BgCtx);
+  const speed = TEMPO_SPEED[tempo] || 1;
+  const style = {
+    '--speed': speed,
+    '--intensity': intensity / 100,
+  };
+  const orbCount = atmosphere === 'orbit' ? 4 : 3;
+  return (
+    <div className={`dynbg ${atmosphere}`} style={style}>
+      {Array.from({ length: orbCount }, (_, i) => (
+        <div key={i} className={`dynbg-orb orb-${i + 1}`}></div>
+      ))}
+    </div>
+  );
+};
+
+// ---------- DATA ----------
+const PERSONAS = {
+  P1: {
+    id: 'P1',
+    name: 'Süd',
+    region: 'Heidenheim',
+    persons: 4,
+    sqm: 150,
+    building: 'Neubau KfW 40+',
+    ev: true,
+    note: 'Junge Familie, E-Auto im Carport, moderne Gebäudehülle. Höchste Effizienz, geringste Lastspitzen — die ruhigste Auslegung.',
+  },
+  P2: {
+    id: 'P2',
+    name: 'Nord',
+    region: 'Hamburg',
+    persons: 3,
+    sqm: 120,
+    building: 'Neubau KfW 55',
+    ev: false,
+    note: 'Drei Personen im KfW-55-Neubau, kein E-Auto. Geringerer Strombedarf, kompakte Auslegung — der schlanke Premium-Einstieg.',
+  },
+  P3: {
+    id: 'P3',
+    name: 'Mitte',
+    region: 'Kassel',
+    persons: 5,
+    sqm: 200,
+    building: 'Bestand (saniert)',
+    ev: true,
+    note: 'Fünfköpfige Familie, Bestandsbau, E-Auto. Größtes Energiebudget, breite Auslegung — Substanz für das ganze Haus.',
+  },
+};
+
+const COST = {
+  Plus:  { CN: { P1: 76064, P2: 69957, P3: 80734 }, EU: { P1: 106491, P2: 99755, P3: 125084 } },
+  Light: { CN: { P1: 73113, P2: 66697, P3: 75626 }, EU: { P1: 91589,  P2: 83499, P3: 100699 } },
+};
+
+const LEAD_TIMES = {
+  CN: '24–32 Wochen Lieferzeit',
+  EU: '18–24 Wochen Lieferzeit',
+};
+
+const fmtEur = (n) => n.toLocaleString('de-DE');
+
+// ---------- BRAND COMPONENTS ----------
+const FlameMark = ({ color = 'currentColor' }) => (
+  <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 1.5C12.4 5.5 8.5 8 7.2 11.5C5.8 15.3 7 19.5 9.5 22.5C8.5 21 8.2 19 9 17C9.6 15.5 10.8 14.5 12 13.5C12.5 15 13.5 16 14.5 17.2C16 18.8 16.8 21 15.8 22.8C18.5 21 20 17.5 19.5 14C19 10 16 8 14 5C13 3.5 12.4 2.5 12 1.5Z" fill={color}/>
+  </svg>
+);
+
+const Logo = ({ inverted = false }) => (
+  <div className="logo-lockup">
+    <div className="logo-mark" style={{ borderColor: inverted ? 'var(--papier)' : 'var(--onyx)' }}>
+      <FlameMark color="var(--dunkelrot)" />
+    </div>
+    <div className="logo-word" style={{ color: inverted ? 'var(--papier)' : 'var(--onyx)' }}>
+      PERPETUA
+    </div>
+  </div>
+);
+
+// ---------- NAV ----------
+const Nav = ({ onConfigure }) => (
+  <nav className="nav">
+    <div className="nav-inner">
+      <a href="#top"><Logo /></a>
+      <div className="nav-links">
+        <a className="nav-link" href="#system">System</a>
+        <a className="nav-link" href="#personas">Auslegung</a>
+        <a className="nav-link" href="#konfigurator">Konfigurator</a>
+        <a className="nav-link" href="#zusicherung">Zusicherung</a>
+      </div>
+      <button className="nav-cta" onClick={onConfigure}>Konfigurieren</button>
+    </div>
+  </nav>
+);
+
+// ---------- HERO ----------
+const Hero = ({ onConfigure }) => (
+  <section className="hero" id="top">
+    <DynamicBackground />
+    <div className="hero-grain"></div>
+    <div className="hero-inner">
+      <div className="hero-kicker">
+        <span className="hero-kicker-bar"></span>
+        <span className="hero-kicker-text">Ganzjährige Autarkie · Strom · Wärme · Wasser</span>
+      </div>
+      <h1 className="display">
+        Energie,<br />die <em>bleibt</em>.
+      </h1>
+      <p className="hero-sub">
+        Bis zu 360 Tage Autarkie im Jahr. Eine Versicherung mit Komfort — leise, belastbar, gebaut für 25+ Jahre. Souveränität statt Alarm.
+      </p>
+      <div className="hero-actions">
+        <button className="btn-primary" onClick={onConfigure}>
+          Jetzt konfigurieren <span className="arrow">→</span>
+        </button>
+        <a className="btn-ghost" href="#system">System verstehen</a>
+      </div>
+      <div className="hero-stats">
+        <div className="stat-item">
+          <div className="stat-num display"><em>180</em> Tage</div>
+          <div className="stat-label">Garantierte Krisenversorgung</div>
+        </div>
+        <div className="stat-item">
+          <div className="stat-num display"><em>3+</em> Personen</div>
+          <div className="stat-label">Empfohlene Haushaltsgröße</div>
+        </div>
+        <div className="stat-item">
+          <div className="stat-num display"><em>25</em> Jahre</div>
+          <div className="stat-label">Konzept-Auslegungshorizont</div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- ABOUT ----------
+const About = () => (
+  <section className="about section-pad" id="system">
+    <div className="container">
+      <div className="section-header">
+        <div className="kicker">02 · Haltung</div>
+        <h2 className="display">
+          Wir verkaufen keine Technik.<br />Wir verkaufen <em style={{ color: 'var(--dunkelrot)', fontStyle: 'normal' }}>Unabhängigkeit</em>.
+        </h2>
+      </div>
+      <div className="about-grid">
+        <div className="kicker">Mission</div>
+        <p className="about-quote">
+          Strom, Wärme und Wasser bleiben — <em>auch wenn das Netz nicht bleibt.</em>
+        </p>
+        <div className="about-body">
+          <p>
+            PERPETUA macht das Eigenheim unabhängig von der öffentlichen Versorgung. Im Sommer trägt sich das System vollständig selbst, im Winter ist es auf eine <strong>180-Tage-Krise</strong> ausgelegt.
+          </p>
+          <p>
+            Das ist kein Spar-Versprechen. Die Anlage amortisiert sich nicht. Was sie liefert, ist Substanz: eine Versicherung mit Komfort, gedacht in Jahrzehnten.
+          </p>
+          <p>
+            Wir beruhigen durch Substanz, nicht durch Alarm. Wir belegen, statt zu behaupten. Eher Private Banking als Prepper-Shop.
+          </p>
+        </div>
+      </div>
+      <div className="about-stat-row">
+        <div>
+          <div className="about-stat-num display">53 %</div>
+          <div className="about-stat-label">der deutschen Haushalte haben keinerlei Notfall-Vorsorge. <span style={{ color: 'var(--graphit)', opacity: 0.7 }}>Quelle: BBK</span></div>
+        </div>
+        <div>
+          <div className="about-stat-num display">365 Tage</div>
+          <div className="about-stat-label">technisch mögliche Vollautarkie pro Jahr — in Standardauslegung garantiert auf 180 Krisentage.</div>
+        </div>
+        <div>
+          <div className="about-stat-num display">04/2025</div>
+          <div className="about-stat-label">Insolvenz HPS. Das Premium-Segment Ganzjahres-Autarkie steht offen — PERPETUA besetzt es als einziger Anbieter.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- PERSONA ILLUSTRATIONS ----------
+const PersonaIllu = ({ id, selected }) => {
+  const color = selected ? 'var(--papier)' : 'var(--onyx)';
+  const accent = selected ? 'var(--glutrot)' : 'var(--dunkelrot)';
+  if (id === 'P1') return (
+    <svg viewBox="0 0 200 120" width="100%" height="100%" fill="none">
+      <path d="M30 100 L30 60 L100 25 L170 60 L170 100 Z" stroke={color} strokeWidth="1.2" />
+      <path d="M70 100 L70 75 L100 60 L130 75 L130 100 Z" stroke={accent} strokeWidth="1.5" />
+      <circle cx="100" cy="50" r="2" fill={accent} />
+      <line x1="30" y1="100" x2="170" y2="100" stroke={color} strokeWidth="1.2" />
+      <line x1="20" y1="105" x2="180" y2="105" stroke={color} strokeWidth="0.6" opacity="0.4" />
+      <text x="100" y="115" fontFamily="JetBrains Mono" fontSize="7" fill={color} opacity="0.5" textAnchor="middle" letterSpacing="2">SÜD · 150 m²</text>
+    </svg>
+  );
+  if (id === 'P2') return (
+    <svg viewBox="0 0 200 120" width="100%" height="100%" fill="none">
+      <rect x="50" y="40" width="100" height="65" stroke={color} strokeWidth="1.2" />
+      <path d="M50 40 L100 15 L150 40" stroke={color} strokeWidth="1.2" />
+      <rect x="70" y="60" width="20" height="25" stroke={accent} strokeWidth="1.2" />
+      <rect x="110" y="60" width="20" height="25" stroke={color} strokeWidth="1.2" />
+      <line x1="40" y1="105" x2="160" y2="105" stroke={color} strokeWidth="0.6" opacity="0.4" />
+      <text x="100" y="118" fontFamily="JetBrains Mono" fontSize="7" fill={color} opacity="0.5" textAnchor="middle" letterSpacing="2">NORD · 120 m²</text>
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 200 120" width="100%" height="100%" fill="none">
+      <path d="M20 100 L20 55 L60 30 L100 55 L100 100 Z" stroke={color} strokeWidth="1.2" />
+      <path d="M100 100 L100 65 L140 45 L180 65 L180 100 Z" stroke={color} strokeWidth="1.2" />
+      <rect x="40" y="75" width="14" height="25" stroke={accent} strokeWidth="1.2" />
+      <rect x="130" y="80" width="12" height="20" stroke={color} strokeWidth="1.2" />
+      <line x1="10" y1="105" x2="190" y2="105" stroke={color} strokeWidth="0.6" opacity="0.4" />
+      <text x="100" y="118" fontFamily="JetBrains Mono" fontSize="7" fill={color} opacity="0.5" textAnchor="middle" letterSpacing="2">MITTE · 200 m²</text>
+    </svg>
+  );
+};
+
+// ---------- PERSONAS ----------
+const Personas = ({ selected, onSelect }) => (
+  <section className="section-pad" id="personas" style={{ background: 'var(--papier-2)' }}>
+    <div className="container">
+      <div className="section-header">
+        <div className="kicker">03 · Auslegung</div>
+        <h2 className="display">
+          Drei Haushalte, drei Auslegungen.<br />
+          <span style={{ color: 'var(--graphit)' }}>Diskret kalibriert, nicht konfiguriert.</span>
+        </h2>
+      </div>
+      <div className="personas-grid">
+        {['P1', 'P2', 'P3'].map((id) => {
+          const p = PERSONAS[id];
+          const isSel = selected === id;
+          return (
+            <button
+              key={id}
+              className={`persona-card ${isSel ? 'selected' : ''}`}
+              onClick={() => onSelect(id)}
+            >
+              <div className="persona-id">{id} · {p.name.toUpperCase()}</div>
+              <div className="persona-illu">
+                <PersonaIllu id={id} selected={isSel} />
+              </div>
+              <h3 className="persona-name display">{p.persons} Personen, {p.sqm} m²</h3>
+              <div className="persona-meta">{p.building} · {p.ev ? 'mit E-Auto' : 'ohne E-Auto'}</div>
+              <hr className="persona-divider" />
+              <p className="persona-desc">{p.note}</p>
+              <div className="persona-select">
+                <span className="persona-select-mark"></span>
+                {isSel ? 'Im Konfigurator gewählt' : 'Diese Auslegung wählen'}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- CONFIGURATOR ----------
+const Configurator = ({ state, setState, onOpenContact }) => {
+  const { persona, supply, level } = state;
+
+  const price = persona ? COST[level][supply][persona] : null;
+  const other = persona ? COST[level === 'Plus' ? 'Light' : 'Plus'][supply][persona] : null;
+  const delta = price != null && other != null ? price - other : null;
+
+  const lightPrice = persona ? COST.Light[supply][persona] : null;
+  const plusPrice = persona ? COST.Plus[supply][persona] : null;
+  const upgradeDelta = (lightPrice != null && plusPrice != null) ? plusPrice - lightPrice : null;
+
+  const personaText = persona ? `${persona} · ${PERSONAS[persona].name} (${PERSONAS[persona].persons} Pers.)` : '—';
+
+  return (
+    <section className="configurator section-pad" id="konfigurator">
+      <DynamicBackground />
+      <div className="container">
+        <div className="section-header">
+          <div className="kicker" style={{ color: 'rgba(244,243,241,0.55)' }}>04 · Konfigurator</div>
+          <h2 className="display">
+            Drei Entscheidungen.<br />
+            <span style={{ color: 'var(--glutrot)' }}>Ein präziser Kostenvoranschlag.</span>
+          </h2>
+        </div>
+
+        <div className="config-layout">
+          {/* LEFT — STEPS */}
+          <div className="config-panel">
+
+            {/* Step 1 — Persona */}
+            <div className="config-step">
+              <div className="step-head">
+                <span className="step-num">SCHRITT 01</span>
+                <span className="step-title display">Haushaltsgröße wählen</span>
+              </div>
+              <div className="option-row row-3">
+                {['P1','P2','P3'].map((id) => {
+                  const p = PERSONAS[id];
+                  return (
+                    <button
+                      key={id}
+                      className={`opt ${persona === id ? 'active' : ''}`}
+                      onClick={() => setState(s => ({ ...s, persona: id }))}
+                    >
+                      <div className="opt-label display">
+                        {p.persons} <span style={{ fontSize: 13, color: 'rgba(244,243,241,0.55)', fontWeight: 400 }}>Personen</span>
+                      </div>
+                      <div className="opt-sub">{p.sqm} m² · {p.building.split(' ')[0]}</div>
+                      <div className="opt-id" style={{ marginTop: 14 }}>{id} · {p.name.toUpperCase()}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              {persona && (
+                <div className="step-hint" style={{ marginLeft: 0, marginTop: 16 }}>
+                  {PERSONAS[persona].note}
+                </div>
+              )}
+            </div>
+
+            {/* Step 2 — Supply */}
+            <div className="config-step">
+              <div className="step-head">
+                <span className="step-num">SCHRITT 02</span>
+                <span className="step-title display">Bezugsszenario</span>
+              </div>
+              <div className="option-row row-2">
+                <button
+                  className={`opt ${supply === 'EU' ? 'active' : ''}`}
+                  onClick={() => setState(s => ({ ...s, supply: 'EU' }))}
+                >
+                  <div className="opt-label display">Europa · EU</div>
+                  <div className="opt-sub">Höchste Verfügbarkeit · 18–24 Wo. Lieferzeit · Standard.</div>
+                </button>
+                <button
+                  className={`opt ${supply === 'CN' ? 'active' : ''}`}
+                  onClick={() => setState(s => ({ ...s, supply: 'CN' }))}
+                >
+                  <div className="opt-label display">Asien · CN</div>
+                  <div className="opt-sub">Günstigere Komponenten · 24–32 Wo. Lieferzeit.</div>
+                </button>
+              </div>
+            </div>
+
+            {/* Step 3 — Autarkie */}
+            <div className="config-step">
+              <div className="step-head">
+                <span className="step-num">SCHRITT 03</span>
+                <span className="step-title display">Autarkie-Grad</span>
+              </div>
+              <div className="autarkie-toggle">
+                <div
+                  className={`auto-pill ${level === 'Light' ? 'on' : ''}`}
+                  onClick={() => setState(s => ({ ...s, level: 'Light' }))}
+                >
+                  <div className="auto-pill-name">Autarkie Light</div>
+                  <div className="auto-pill-desc">Krisenversorgung 180 Tage · 18 °C · ohne Warmwasser</div>
+                </div>
+                <div
+                  className={`auto-pill ${level === 'Plus' ? 'on' : ''}`}
+                  onClick={() => setState(s => ({ ...s, level: 'Plus' }))}
+                >
+                  <div className="auto-pill-name">Autarkie Plus</div>
+                  <div className="auto-pill-desc">Vollversorgung ganzjährig · voller Komfort</div>
+                </div>
+              </div>
+              {upgradeDelta != null && (
+                <div className="auto-delta">
+                  <span>Unterschied Light → Plus für diese Auslegung</span>
+                  <strong>+{fmtEur(upgradeDelta)} €</strong>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT — SUMMARY */}
+          <div>
+            <div className="summary">
+              <div className="summary-kicker">Ihre Konfiguration</div>
+              <div className="summary-rows">
+                <div className="summary-row">
+                  <span className="lbl">Persona</span>
+                  <span className={`val ${!persona ? 'empty' : ''}`}>{personaText}</span>
+                </div>
+                <div className="summary-row">
+                  <span className="lbl">Supply</span>
+                  <span className="val">{supply}</span>
+                </div>
+                <div className="summary-row">
+                  <span className="lbl">Modell</span>
+                  <span className="val">Autarkie {level}</span>
+                </div>
+                <div className="summary-row">
+                  <span className="lbl">Komfort</span>
+                  <span className="val">{level === 'Plus' ? 'Vollversorgung' : 'Reduziert · 18 °C'}</span>
+                </div>
+              </div>
+
+              <div className="price-block">
+                <div className="price-label">CAPEX · Kunde Effektiv</div>
+                <div className={`price-amount display ${!persona ? 'pending' : ''}`}>
+                  {price != null ? fmtEur(price) : '— — —'}
+                  <span className="currency">€</span>
+                </div>
+                {delta != null && delta !== 0 && (
+                  <div className="price-diff">
+                    {delta > 0 ? '+' : '−'}{fmtEur(Math.abs(delta))} € ggü. Autarkie {level === 'Plus' ? 'Light' : 'Plus'}
+                  </div>
+                )}
+                <div className="price-meta">
+                  {LEAD_TIMES[supply]} · inkl. Auslegung, Lieferung, Inbetriebnahme.<br />
+                  Auslegung nach DIN/WHO/BGH-Standards.
+                </div>
+              </div>
+
+              <button
+                className="summary-cta"
+                disabled={!persona}
+                onClick={onOpenContact}
+              >
+                {persona ? 'Kostendetails & Anfrage' : 'Persona wählen, um fortzufahren'}
+              </button>
+              <div className="summary-disclaimer">
+                Richtpreis. Verbindliches Angebot nach Vor-Ort-Begehung. Keine Verpflichtung.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ---------- TECHNOLOGY ----------
+const TechIcon = ({ kind }) => {
+  if (kind === 'solar') return (
+    <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.3">
+      <circle cx="32" cy="32" r="9" />
+      <line x1="32" y1="6" x2="32" y2="14" />
+      <line x1="32" y1="50" x2="32" y2="58" />
+      <line x1="6" y1="32" x2="14" y2="32" />
+      <line x1="50" y1="32" x2="58" y2="32" />
+      <line x1="13.5" y1="13.5" x2="19" y2="19" />
+      <line x1="45" y1="45" x2="50.5" y2="50.5" />
+      <line x1="50.5" y1="13.5" x2="45" y2="19" />
+      <line x1="19" y1="45" x2="13.5" y2="50.5" />
+    </svg>
+  );
+  if (kind === 'battery') return (
+    <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.3">
+      <rect x="14" y="18" width="36" height="34" rx="2" />
+      <rect x="24" y="12" width="16" height="6" />
+      <line x1="14" y1="30" x2="50" y2="30" opacity="0.5" />
+      <line x1="14" y1="40" x2="50" y2="40" opacity="0.5" />
+      <path d="M30 26 L26 36 L34 36 L30 46" strokeWidth="1.6"/>
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="1.3">
+      <path d="M32 8 C 34 16, 28 20, 26 26 C 24 32, 28 38, 32 40 C 36 38, 40 32, 38 26 C 36 20, 30 16, 32 8 Z" />
+      <path d="M32 22 C 33 26, 30 28, 29 31 C 28 34, 30 37, 32 38 C 34 37, 36 34, 35 31 C 34 28, 31 26, 32 22 Z" fill="currentColor" opacity="0.4" stroke="none" />
+      <path d="M16 52 L48 52" />
+      <path d="M18 56 L46 56" opacity="0.4" />
+    </svg>
+  );
+};
+
+const Technology = () => (
+  <section className="tech section-pad">
+    <div className="container">
+      <div className="section-header">
+        <div className="kicker">05 · Substanz</div>
+        <h2 className="display">
+          Drei Kreisläufe.<br />
+          <span style={{ color: 'var(--graphit)' }}>Ein integriertes System.</span>
+        </h2>
+      </div>
+      <div className="tech-grid">
+        <div className="tech-card">
+          <span className="num">I</span>
+          <div className="tech-icon"><TechIcon kind="solar" /></div>
+          <h4 className="display">Solarthermie & PV</h4>
+          <p>Hybride Energiegewinnung über Dach und Fassade. Strom und Wärme aus derselben Fläche — höchste Flächeneffizienz.</p>
+        </div>
+        <div className="tech-card">
+          <span className="num">II</span>
+          <div className="tech-icon"><TechIcon kind="battery" /></div>
+          <h4 className="display">Batterie-Speicher</h4>
+          <p>Hochvolt-Speicher mit redundanter Wechselrichter-Architektur. Schwarzstart-fähig — auch ohne Netzanschluss betriebsbereit.</p>
+        </div>
+        <div className="tech-card">
+          <span className="num">III</span>
+          <div className="tech-icon"><TechIcon kind="flame" /></div>
+          <h4 className="display">Wärmepumpe & Ofen</h4>
+          <p>Sole-Wasser-Wärmepumpe als Primärquelle, redundanter Holzofen mit Wassertasche als Krisen-Backup. Wärme bleibt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- ASSURANCE ----------
+const Assurance = () => (
+  <section className="assurance section-pad" id="zusicherung">
+    <DynamicBackground />
+    <div className="container assurance-inner">
+      <div className="section-header">
+        <div className="kicker">06 · Zusicherung</div>
+        <h2 className="display">
+          Wir belegen,<br />
+          <span style={{ color: 'var(--glutrot)' }}>statt zu behaupten.</span>
+        </h2>
+      </div>
+      <div className="assurance-list">
+        <div className="assurance-item">
+          <span className="a-kicker">Norm</span>
+          <h4 className="display">DIN / WHO / BGH</h4>
+          <p>Auslegung der Versorgungssicherheit nach anerkannten technischen und gesundheitlichen Standards.</p>
+        </div>
+        <div className="assurance-item">
+          <span className="a-kicker">Zertifizierung</span>
+          <h4 className="display">TÜV-geprüfte Anlage</h4>
+          <p>Inbetriebnahme und Audit durch unabhängige Prüfstelle. Jährliche Funktionsprüfung im Servicevertrag.</p>
+        </div>
+        <div className="assurance-item">
+          <span className="a-kicker">Garantie</span>
+          <h4 className="display">Performance im Krisenfall</h4>
+          <p>Vertragliche Zusicherung der 180-Tage-Versorgung. Auslegung und Bestand werden überwacht.</p>
+        </div>
+        <div className="assurance-item">
+          <span className="a-kicker">Horizont</span>
+          <h4 className="display">25+ Jahre Auslegung</h4>
+          <p>Komponenten und Wartungsplan sind auf ein Vierteljahrhundert konzipiert — nicht auf den Förderzyklus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// ---------- FOOTER ----------
+const Footer = () => (
+  <footer>
+    <div className="container">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <Logo inverted={true} />
+          <p className="footer-tag">Versorgungssicherheit als ruhige Eigenschaft des eigenen Hauses. Strom, Wärme und Wasser bleiben — bis zu 360 Tage im Jahr.</p>
+        </div>
+        <div className="footer-col">
+          <h5>Marke</h5>
+          <ul>
+            <li><a href="#system">Über uns</a></li>
+            <li><a href="#zusicherung">Zusicherung</a></li>
+            <li><a href="#">Impressum</a></li>
+            <li><a href="#">Datenschutz</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
+          <h5>System</h5>
+          <ul>
+            <li><a href="#personas">Auslegung</a></li>
+            <li><a href="#konfigurator">Konfigurator</a></li>
+            <li><a href="#">Modell I · Plus</a></li>
+            <li><a href="#">Modell II · Light</a></li>
+          </ul>
+        </div>
+        <div className="footer-col">
+          <h5>Kontakt</h5>
+          <ul>
+            <li><a href="mailto:braunk.twi23@student.dhbw-heidenheim.de">E-Mail</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#konfigurator">Beratung anfragen</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="footer-disclaimer">
+        <div className="d-kicker">Rechtlicher Hinweis</div>
+        <div>
+          <p>
+            <strong>PERPETUA ist kein real existierendes Unternehmen</strong>, sondern eine fiktive Marke und ein konzeptioneller Entwurf im Rahmen einer <strong>Studienarbeit an der DHBW Heidenheim</strong>. Sämtliche Inhalte — Produktbeschreibungen, Personas, Preise, Lieferzeiten, technische Daten und Zusicherungen — dienen ausschließlich akademischen Demonstrationszwecken und stellen <strong>kein verbindliches Angebot</strong> dar.
+          </p>
+          <p>
+            Es wird keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der dargestellten Informationen übernommen. Markenzeichen, Normverweise (DIN, WHO, BGH, TÜV) und externe Quellen werden im Sinne der wissenschaftlichen Auseinandersetzung referenziert.
+          </p>
+          <div className="ai-mark">
+            <span className="ai-dot"></span>
+            Erstellt mit Claude (Anthropic) · KI-gestützter Prototyp
+          </div>
+        </div>
+      </div>
+      <div className="footer-base">
+        <div>© 2026 PERPETUA · Studienarbeit DHBW Heidenheim · Fiktive Marke</div>
+        <div>Energie, die bleibt.</div>
+      </div>
+    </div>
+  </footer>
+);
+
+// ---------- CONTACT MODAL ----------
+const ContactModal = ({ state, price, onClose }) => {
+  const [form, setForm] = useState({ name: '', email: '', tel: '', message: '' });
+  const [sent, setSent] = useState(false);
+  const firstRef = useRef(null);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => firstRef.current?.focus(), 100);
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  const persona = state.persona ? PERSONAS[state.persona] : null;
+
+  const submit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`PERPETUA Anfrage · ${state.persona} · Autarkie ${state.level} · ${state.supply}`);
+    const bodyLines = [
+      `Anfrage über PERPETUA-Konfigurator`,
+      ``,
+      `— Konfiguration —`,
+      `Persona: ${state.persona} · ${persona.name} (${persona.persons} Personen, ${persona.sqm} m²)`,
+      `Gebäude: ${persona.building}${persona.ev ? ' · mit E-Auto' : ''}`,
+      `Supply: ${state.supply}`,
+      `Modell: Autarkie ${state.level}`,
+      `Richtpreis: ${fmtEur(price)} €`,
+      ``,
+      `— Kontakt —`,
+      `Name: ${form.name}`,
+      `E-Mail: ${form.email}`,
+      `Telefon: ${form.tel}`,
+      ``,
+      `— Nachricht —`,
+      form.message || '(keine)',
+    ];
+    const body = encodeURIComponent(bodyLines.join('\n'));
+    const mailto = `mailto:braunk.twi23@student.dhbw-heidenheim.de?subject=${subject}&body=${body}`;
+    console.log('PERPETUA Anfrage:', { state, price, form });
+    window.location.href = mailto;
+    setSent(true);
+  };
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="Schließen">✕</button>
+        {!sent ? (
+          <>
+            <h3 className="display">Kostendetails anfordern</h3>
+            <div className="modal-sub">Wir melden uns innerhalb von zwei Werktagen mit einer Vor-Ort-Terminoption.</div>
+            <div className="modal-config">
+              <div className="modal-config-row"><span className="lbl">Persona</span><span className="val">{state.persona} · {persona?.name} ({persona?.persons} P.)</span></div>
+              <div className="modal-config-row"><span className="lbl">Modell</span><span className="val">Autarkie {state.level} · {state.supply}</span></div>
+              <div className="modal-config-row total"><span className="lbl">Richtpreis</span><span className="val">{fmtEur(price)} €</span></div>
+            </div>
+            <form onSubmit={submit}>
+              <div className="form-field">
+                <label htmlFor="f-name">Name</label>
+                <input id="f-name" ref={firstRef} required type="text" value={form.name} onChange={e => setForm({...form, name: e.target.value})} />
+              </div>
+              <div className="form-field">
+                <label htmlFor="f-email">E-Mail</label>
+                <input id="f-email" required type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} />
+              </div>
+              <div className="form-field">
+                <label htmlFor="f-tel">Telefon</label>
+                <input id="f-tel" type="tel" value={form.tel} onChange={e => setForm({...form, tel: e.target.value})} />
+              </div>
+              <div className="form-field">
+                <label htmlFor="f-msg">Nachricht (optional)</label>
+                <textarea id="f-msg" value={form.message} onChange={e => setForm({...form, message: e.target.value})} />
+              </div>
+              <button type="submit" className="modal-submit">Anfrage senden</button>
+            </form>
+          </>
+        ) : (
+          <div className="modal-success">
+            <div className="modal-success-mark">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12 L10 17 L19 7"/></svg>
+            </div>
+            <h3 className="display">Anfrage übermittelt</h3>
+            <div className="modal-sub">Ihr E-Mail-Client wurde geöffnet. Bitte schließen Sie den Versand ab — wir melden uns innerhalb von zwei Werktagen.</div>
+            <button className="modal-submit" onClick={onClose}>Schließen</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ---------- APP ----------
+const STORAGE_KEY = 'perpetua-config-v1';
+
+const App = () => {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [state, setState] = useState(() => {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { persona: null, supply: 'EU', level: 'Plus' };
+  });
+  const [showContact, setShowContact] = useState(false);
+
+  useEffect(() => {
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }, [state]);
+
+  const scrollToConfig = () => {
+    const el = document.getElementById('konfigurator');
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 60;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  const selectPersona = (id) => {
+    setState(s => ({ ...s, persona: id }));
+    setTimeout(scrollToConfig, 200);
+  };
+
+  const price = state.persona ? COST[state.level][state.supply][state.persona] : null;
+
+  const bgValue = { atmosphere: t.atmosphere, intensity: t.intensity, tempo: t.tempo };
+
+  return (
+    <BgCtx.Provider value={bgValue}>
+      <Nav onConfigure={scrollToConfig} />
+      <Hero onConfigure={scrollToConfig} />
+      <About />
+      <Personas selected={state.persona} onSelect={selectPersona} />
+      <Configurator
+        state={state}
+        setState={setState}
+        onOpenContact={() => setShowContact(true)}
+      />
+      <Technology />
+      <Assurance />
+      <Footer />
+      {showContact && (
+        <ContactModal
+          state={state}
+          price={price}
+          onClose={() => setShowContact(false)}
+        />
+      )}
+      <TweaksPanel title="Atmosphäre">
+        <TweakSection label="Hintergrund" />
+        <TweakRadio
+          label="Atmosphäre"
+          value={t.atmosphere}
+          options={[
+            { value: 'glut',   label: 'Glut' },
+            { value: 'aurora', label: 'Aurora' },
+            { value: 'orbit',  label: 'Orbit' },
+          ]}
+          onChange={(v) => setTweak('atmosphere', v)}
+        />
+        <TweakSlider
+          label="Intensität"
+          value={t.intensity}
+          min={0} max={100} step={5}
+          unit="%"
+          onChange={(v) => setTweak('intensity', v)}
+        />
+        <TweakRadio
+          label="Tempo"
+          value={t.tempo}
+          options={[
+            { value: 'still',     label: 'Still' },
+            { value: 'ruhig',     label: 'Ruhig' },
+            { value: 'lebendig',  label: 'Lebendig' },
+          ]}
+          onChange={(v) => setTweak('tempo', v)}
+        />
+      </TweaksPanel>
+    </BgCtx.Provider>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
